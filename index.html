@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHNICAL TESTING</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="hero-section">
+        <h1>Simple Pricing!</h1>
+        <p>The most advanced customer support  tools with a simple and affordable pricing. and you can always try it within 30 days.free!</p>
+    </header>
+
+    <section class="pricing-container">
+        <div class="pricing-card" data-plan="Basic">
+            <div class="card-header">
+                <h2>BASIC</h2>
+            </div>
+            <div class="card-body">
+                <p class="price"><span class="dollar-sign">$</span>4<span class="per-month">/ month</span></p>
+                <hr class="price-divider">
+                    <div class="feature-list-wrapper">
+                        <ul>
+                            <p><b>10</b> Projects</p>
+                            <p><b>100</b> Pages</p>
+                            <p><b>100</b> MB Disk Space</p>
+                        </ul>
+                    </div>
+                    <button class="buy-button">BUY NOW</button>
+                </hr>
+            </div>
+        </div>
+          <div class="pricing-card" data-plan="Standar">
+            <div class="card-header standard-header">
+                <h2>STANDARD</h2>
+                <span class="save-tag">SAVE 15%</span>
+            </div>
+            <div class="card-body">
+                <p class="price"><span class="dollar-sign">$</span>8<span class="per-month">/ month</span></p>
+                <hr class="price-divider">
+                    <div class="feature-list-wrapper">
+                        <ul>
+                            <p><b>20</b> Projects</p>
+                            <p><b>200</b> Pages</p>
+                            <p><b>200</b> MB Disk Space</p>
+                        </ul>
+                    </div>
+                    <button class="buy-button">BUY NOW</button>
+                </hr>
+            </div>
+        </div>
+          <div class="pricing-card" data-plan="advanced">
+            <div class="card-header">
+                <h2>ADVANCED</h2>
+            </div>
+            <div class="card-body">
+                <p class="price"><span class="dollar-sign">$</span>12<span class="per-month">/ month</span></p>
+                <hr class="price-divider">
+                    <div class="feature-list-wrapper">
+                        <ul>
+                            <p><b>40</b> Projects</p>
+                            <p><b>400</b> Pages</p>
+                            <p><b>500</b> MB Disk Space</p>
+                        </ul>
+                    </div>
+                    <button class="buy-button">BUY NOW</button>
+                </hr>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <h3>How does free trial work ?</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+                tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+                quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+                consequat..</p>
+            </div>
+            <div class="faq-item">
+                <h3>can i cancel any time ?</h3>
+                <p>  Duis aute irure dolor in reprehenderit in voluptate velit esse
+                cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+                proident, sunt in culpa qui officia deserunt mollit anim id est laborum
+            
+        </div>
+    </section>
+    <script>
+
+        document.querySelectorAll('.buy-button').forEach(button => {
+            button.addEventListener('click', (event) => {
+                event.stopPropagation();
+                const planName = event.target.closest('.pricing-card').dataset.plan;
+                alert(`Success! You have selected the ${planName} plan.`);
+            });
+        });
+
+        document.querySelectorAll('.pricing-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.pricing-card').forEach(c => {
+                    c.classList.remove('selected');
+                });
+                card.classList.add('selected');
+                const planName = card.dataset.plan;
+                console.log(`Card Clicked: ${planName} plan is now selected.`);
+            });
+        });
+    </script>
+
+</body>
+</html>
